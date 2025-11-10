@@ -1,0 +1,31 @@
+// Prisma schema for Ethics Matrix Dashboard
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Submission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  createdAt DateTime @default(now())
+  
+  // Scores
+  scoreX    Float
+  scoreY    Float
+  
+  // Interpretation
+  framework       String
+  harmOrientation String
+  
+  // All answers stored as JSON
+  answers   String // JSON string of question_id: answer_value
+  
+  @@index([createdAt])
+  @@index([name])
+}
